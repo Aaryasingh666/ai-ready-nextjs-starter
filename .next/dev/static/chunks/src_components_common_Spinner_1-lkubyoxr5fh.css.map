@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///D:/languages/node/mycode/ai-ready-nextjs-starter/src/components/common/Spinner.css"],"sourcesContent":["@keyframes starter-spinner-rotate {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n@keyframes starter-spinner-fade {\n  0%,\n  100% {\n    opacity: 1;\n  }\n  50% {\n    opacity: 0.6;\n  }\n}\n"],"names":[],"mappings":"AAAA;;;;;;AAMA"}}]
+}

@@ -1,0 +1,10 @@
+export interface {{pascalCase name}} {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  // TODO: replace with your resource's fields
+}
+
+export type Create{{pascalCase name}}Input = Omit<{{pascalCase name}}, "id">;
+export type Update{{pascalCase name}}Input = Partial<Create{{pascalCase name}}Input>;

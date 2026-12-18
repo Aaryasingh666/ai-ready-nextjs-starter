@@ -1,0 +1,9 @@
+{{#if isClient}}"use client";
+
+{{/if}}import type { PropsWithChildren } from "react";
+
+const {{pascalCase name}} = ({ children }: PropsWithChildren) => {
+  return <div>{children}</div>;
+}
+
+export default {{pascalCase name}}

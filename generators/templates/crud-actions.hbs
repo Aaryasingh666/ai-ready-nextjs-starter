@@ -1,0 +1,64 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { create{{pascalCase name}} as dalCreate{{pascalCase name}}, update{{pascalCase name}} as dalUpdate{{pascalCase name}}, delete{{pascalCase name}} as dalDelete{{pascalCase name}} } from "@/data/{{plural}}";
+import type { Create{{pascalCase name}}Input, Update{{pascalCase name}}Input } from "@/types/{{name}}";
+
+export type ActionState = { error?: { id?: string; name?: string; email?: string; phone?: string; general?: string; } | null };
+
+
+export const create{{pascalCase name}}Action = async ( _prev: ActionState, formData: FormData ): Promise<ActionState> => {
+
+  const data: Create{{pascalCase name}}Input = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
+  };
+
+  if (!data.name) {
+    return { error: { name: "Name is required" } };
+  }
+
+  if (!data.email) {
+    return { error: { email: "email is required" } };
+  }
+
+  if (!data.phone) {
+    return { error: { phone: "phone is required" } };
+  }
+
+  try {
+    await dalCreate{{pascalCase name}}(data);
+  } catch (e) {
+    return { error:{general: e instanceof Error ? e.message : "Create failed"} };
+  }
+
+  revalidatePath("/{{kebabCase plural}}");
+  
+  redirect(`/{{kebabCase plural}}?tab=list&toast=${encodeURIComponent("{{pascalCase name}} created (demo — not persisted)")}`);
+}
+
+export const update{{pascalCase name}}Action = async (_prev: ActionState, formData: FormData): Promise<ActionState> => {
+  const id = String(formData.get("id") ?? "");
+  if (!id) return { error: {id : "ID required"} };
+
+  const data: Update{{pascalCase name}}Input = {};
+  if (formData.get("name")) data.name = String(formData.get("name"));
+  if (formData.get("email")) data.email = String(formData.get("email"));
+  if (formData.get("phone")) data.phone = String(formData.get("phone"));
+
+  try {
+    await dalUpdate{{pascalCase name}}(id, data);
+  } catch (e) {
+    return { error: {general: e instanceof Error ? e.message : "Update failed"} };
+  }
+
+  revalidatePath("/{{kebabCase plural}}");
+  redirect(`/{{kebabCase plural}}?tab=list&toast=${encodeURIComponent("{{pascalCase name}} updated (demo — not persisted)")}`);
+}
+
+export const delete{{pascalCase name}}Action = async (id: number | string) => {
+  await dalDelete{{pascalCase name}}(id);
+  revalidatePath("/{{kebabCase plural}}");
+}

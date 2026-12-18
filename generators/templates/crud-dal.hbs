@@ -1,0 +1,33 @@
+import "server-only";
+import { get{{pascalCase plural}} as apiGet{{pascalCase plural}}, get{{pascalCase name}} as apiGet{{pascalCase name}}, create{{pascalCase name}} as apiCreate{{pascalCase name}}, update{{pascalCase name}} as apiUpdate{{pascalCase name}}, delete{{pascalCase name}} as apiDelete{{pascalCase name}} } from "@/services/{{plural}}";
+
+import type { {{pascalCase name}}, Create{{pascalCase name}}Input, Update{{pascalCase name}}Input } from "@/types/{{name}}";
+
+export const get{{pascalCase plural}} = async (): Promise<{{pascalCase name}}[]> =>{
+  return apiGet{{pascalCase plural}}();
+}
+
+export const get{{pascalCase name}} = async (id: number | string): Promise<{{pascalCase name}} | null> => {
+  try {
+    const {{pascalCase name}} = await apiGet{{pascalCase name}}(id);
+    // JSONPlaceholder returns {} for non-existent users (not 404)
+    return {{pascalCase name}}?.id !== undefined ? {{pascalCase name}} : null;
+  } catch (e) {
+    // Real backends return 404 → treat as not found
+    if (e instanceof Error && /API 404/.test(e.message)) return null;
+    throw e;
+  }
+}
+
+export const create{{pascalCase name}} = async ( data: Create{{pascalCase name}}Input ): Promise<{{pascalCase name}}> => {
+  // TODO: validate here (e.g., zod schema)
+  return apiCreate{{pascalCase name}}(data);
+}
+
+export const update{{pascalCase name}} = async ( id: number | string, data: Update{{pascalCase name}}Input ): Promise<{{pascalCase name}}> => {
+  return apiUpdate{{pascalCase name}}(id, data);
+}
+
+export const delete{{pascalCase name}} = async (id: number | string): Promise<void> => {
+  return apiDelete{{pascalCase name}}(id);
+}

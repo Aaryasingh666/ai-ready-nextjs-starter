@@ -1,0 +1,6 @@
+export interface {{pascalCase name}} {
+  id: number;
+  // TODO: add your fields
+}
+
+export type Create{{pascalCase name}}Input = Omit<{{pascalCase name}}, "id">;

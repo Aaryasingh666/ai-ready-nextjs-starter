@@ -1,0 +1,32 @@
+import { Suspense } from "react";
+import { get{{pascalCase plural}} } from "@/data/{{plural}}";
+import ToastFromParams from "@/components/common/ToastFromParams";
+import {{pascalCase name}}Tabs from "@/components/{{name}}/{{pascalCase name}}Tabs";
+import {{pascalCase name}}List from "@/components/{{name}}/{{pascalCase name}}List";
+import {{pascalCase name}}CreateForm from "@/components/{{name}}/{{pascalCase name}}CreateForm";
+import {{pascalCase name}}EditForm from "@/components/{{name}}/{{pascalCase name}}EditForm";
+
+type Tab = "list" | "create" | "edit";
+
+const {{pascalCase plural}}Page = async ({ searchParams }: { searchParams: Promise<{ tab?: Tab }> }) => {
+  const { tab = "list" } = await searchParams;
+  const items = await get{{pascalCase plural}}();
+
+  return (
+    <section>
+      <Suspense fallback={null}>
+        <ToastFromParams />
+      </Suspense>
+
+      <h1>{{pascalCase plural}} crud demo</h1>
+
+      <{{pascalCase name}}Tabs active={tab} />
+
+      {tab === "list" && <{{pascalCase name}}List items={items} />}
+      {tab === "create" && <{{pascalCase name}}CreateForm />}
+      {tab === "edit" && <{{pascalCase name}}EditForm items={items} />}
+    </section>
+  );
+}
+
+export default {{pascalCase plural}}Page

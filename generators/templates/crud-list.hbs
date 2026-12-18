@@ -1,0 +1,40 @@
+import Link from "next/link";
+import type { {{pascalCase name}} } from "@/types/{{name}}";
+import EmptyState from "@/components/common/EmptyState";
+import DeleteButton from "@/components/common/DeleteButton";
+import { delete{{pascalCase name}}Action } from "@/actions/{{plural}}";
+
+const {{pascalCase name}}List = ({ items }: { items: {{pascalCase name}}[] }) => {
+  if (items.length === 0) {
+    return <EmptyState icon="📭" title="No {{plural}} found" />;
+  }
+
+  return (
+    <ul style={styleUl}>
+      {items.map((item) => (
+        <li key={item.id} style={styleLi} >
+          <div>
+              <Link
+              href={`/users/${item.id}`}
+              style={{ color: "inherit", textDecoration: "none" }}
+            >
+              <strong>{item.name}</strong>
+            </Link>
+            <div style=\{{ fontSize: 14, opacity: 0.7 }}>{item.email}</div>
+          </div>
+          <DeleteButton
+            onDelete={delete{{pascalCase name}}Action.bind(null, item.id)}
+            confirmMessage="Delete this item?"
+            successMessage="{{pascalCase name}} deleted (demo — not persisted)"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const styleUl = { listStyle: "none", display: "grid", gap: 12 }
+
+const styleLi = { padding: 12, border: "1px solid #333", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }
+
+export default {{pascalCase name}}List
