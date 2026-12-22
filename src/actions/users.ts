@@ -1,13 +1,15 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createUser as dalCreateUser, updateUser as dalUpdateUser, deleteUser as dalDeleteUser } from "@/data/users";
 import type { CreateUserInput, UpdateUserInput } from "@/types/user";
 
 export type ActionState = { error?: { id?: string; name?: string; email?: string; phone?: string; general?: string; } | null };
 
-export async function createUserAction( _prev: ActionState, formData: FormData ): Promise<ActionState> {
+
+export const createUserAction = async ( _prev: ActionState, formData: FormData ): Promise<ActionState> => {
+
   const data: CreateUserInput = {
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
@@ -32,14 +34,12 @@ export async function createUserAction( _prev: ActionState, formData: FormData )
     return { error:{general: e instanceof Error ? e.message : "Create failed"} };
   }
 
-  revalidatePath("/");
-  redirect(
-    "/users?tab=list&toast=" + encodeURIComponent("User created (demo)"),
-  );
+  revalidatePath("/users");
+  
+  redirect(`/users?tab=list&toast=${encodeURIComponent("User created (demo — not persisted)")}`);
 }
 
 export const updateUserAction = async (_prev: ActionState, formData: FormData): Promise<ActionState> => {
-
   const id = String(formData.get("id") ?? "");
   if (!id) return { error: {id : "ID required"} };
 
@@ -54,11 +54,11 @@ export const updateUserAction = async (_prev: ActionState, formData: FormData): 
     return { error: {general: e instanceof Error ? e.message : "Update failed"} };
   }
 
-  revalidatePath("/");
-  redirect("/users?tab=list&toast=" + encodeURIComponent("User updated (demo)"));
+  revalidatePath("/users");
+  redirect(`/users?tab=list&toast=${encodeURIComponent("User updated (demo — not persisted)")}`);
 }
 
-export async function deleteUserAction(id: number | string) {
+export const deleteUserAction = async (id: number | string) => {
   await dalDeleteUser(id);
-  revalidatePath("/");
+  revalidatePath("/users");
 }

@@ -24,7 +24,7 @@ const UserCreateForm = () => {
     </button>
     </form>
   );
-};
+}
 
 const formStyle = { display: "grid", gap: 12, maxWidth: 400 };
 const inputStyle = {
@@ -35,4 +35,4 @@ const inputStyle = {
   color: "inherit",
 };
 
-export default UserCreateForm;
+export default UserCreateForm

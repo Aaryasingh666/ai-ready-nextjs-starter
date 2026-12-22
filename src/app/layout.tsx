@@ -5,8 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import Navigation from "@/components/layout/Navigation";
-import { Footer } from "@/components/layout/Footer"; 
-
+import { Footer } from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   description: "Zero styling, AI-agent ready, working CRUD demo.",
 };
 
-export default function RootLayout({ children, }: {  children: ReactNode}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
@@ -41,4 +40,3 @@ export default function RootLayout({ children, }: {  children: ReactNode}) {
     </html>
   );
 }
-

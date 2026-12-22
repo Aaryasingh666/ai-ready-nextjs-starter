@@ -8,28 +8,27 @@ const initialState: ActionState = { error: null };
 
 const UserEditForm = ({ items }: { items: User[] }) => {
   const [state, formAction, isPending] = useActionState(updateUserAction, initialState);
-
   return (
     <form action={formAction} style={formStyle} noValidate>
       <select name="id" required style={inputStyle}>
-        <option value="">Select a user…</option>
-        {items.map((u) => (
-          <option key={u.id} value={u.id}>
-            {u.name} (id: {u.id})
+        <option value="">Select an item…</option>
+        {items.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.name} (id: {item.id})
           </option>
         ))}
       </select>
       {state.error && (<small role="alert" style={{ color: "crimson", margin: 0 }}> {state.error?.id} </small>)}
-      
-      <input name="name" placeholder="New name (optional)" style={inputStyle} />
-      <input name="email" type="email" placeholder="New email (optional)" style={inputStyle} />
-      <input name="phone" placeholder="New phone (optional)" style={inputStyle} />
+
+      <input name="name" placeholder="Name" required style={inputStyle} />
+      <input name="email" type="email" placeholder="Email" required style={inputStyle} />
+      <input name="phone" placeholder="Phone" required style={inputStyle} />
       <button type="submit" disabled={isPending} style={{ padding: 8 }}>
       {isPending ? "updating...":"update user"}
     </button>
     </form>
   );
-};
+}
 
 const formStyle = { display: "grid", gap: 12, maxWidth: 400 };
 const inputStyle = {
@@ -40,4 +39,4 @@ const inputStyle = {
   color: "inherit",
 };
 
-export default UserEditForm;
+export default UserEditForm

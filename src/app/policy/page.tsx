@@ -11,6 +11,6 @@ const PolicyPage = () => {
       <h1>Policy</h1>
     </section>
   );
-}
+};
 
-export default PolicyPage
+export default PolicyPage;

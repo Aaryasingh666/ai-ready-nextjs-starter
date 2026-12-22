@@ -11,15 +11,15 @@ const {{pascalCase name}}CreateForm = () => {
   return (
     <form action={formAction} style={formStyle} noValidate>
       <input name="name" placeholder="Name*" required style={inputStyle} />
-      {state.error && (<small role="alert" style={{ color: "crimson", margin: 0 }}> {state.error?.name} </small>)}
+      {state.error && (<small role="alert" style=\{{ color: "crimson", margin: 0 }}> {state.error?.name} </small>)}
       
       <input name="email" type="email" placeholder="Email*" required style={inputStyle} />
-      {state.error && (<small role="alert" style={{ color: "crimson", margin: 0 }}> {state.error?.email} </small>)}
+      {state.error && (<small role="alert" style=\{{ color: "crimson", margin: 0 }}> {state.error?.email} </small>)}
       
       <input name="phone" placeholder="Phone*" required style={inputStyle} />
-      {state.error && (<small role="alert" style={{ color: "crimson", margin: 0 }}> {state.error?.phone} </small>)}
+      {state.error && (<small role="alert" style=\{{ color: "crimson", margin: 0 }}> {state.error?.phone} </small>)}
       
-      <button type="submit" disabled={isPending} style={{ padding: 8 }}>
+      <button type="submit" disabled={isPending} style=\{{ padding: 8 }}>
       {isPending ? "creating...":"create user"}
     </button>
     </form>

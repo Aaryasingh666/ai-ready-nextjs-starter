@@ -18,12 +18,12 @@ const {{pascalCase name}}EditForm = ({ items }: { items: {{pascalCase name}}[] }
           </option>
         ))}
       </select>
-      {state.error && (<small role="alert" style={{ color: "crimson", margin: 0 }}> {state.error?.id} </small>)}
+      {state.error && (<small role="alert" style=\{{ color: "crimson", margin: 0 }}> {state.error?.id} </small>)}
 
       <input name="name" placeholder="Name" required style={inputStyle} />
       <input name="email" type="email" placeholder="Email" required style={inputStyle} />
       <input name="phone" placeholder="Phone" required style={inputStyle} />
-      <button type="submit" disabled={isPending} style={{ padding: 8 }}>
+      <button type="submit" disabled={isPending} style=\{{ padding: 8 }}>
       {isPending ? "updating...":"update user"}
     </button>
     </form>

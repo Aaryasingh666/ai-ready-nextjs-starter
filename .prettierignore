@@ -6,3 +6,4 @@ package-lock.json
 *.hbs
 generators/templates/
 *.tsbuildinfo
+.next

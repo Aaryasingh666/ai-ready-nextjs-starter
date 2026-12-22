@@ -9,9 +9,9 @@ export const getUsers = async (): Promise<User[]> =>{
 
 export const getUser = async (id: number | string): Promise<User | null> => {
   try {
-    const user = await apiGetUser(id);
+    const User = await apiGetUser(id);
     // JSONPlaceholder returns {} for non-existent users (not 404)
-    return user?.id !== undefined ? user : null;
+    return User?.id !== undefined ? User : null;
   } catch (e) {
     // Real backends return 404 → treat as not found
     if (e instanceof Error && /API 404/.test(e.message)) return null;

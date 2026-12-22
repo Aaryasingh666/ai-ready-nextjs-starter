@@ -6,7 +6,13 @@ import type { ReactNode } from "react";
 const ErrorBoundary = ({ children }: { children: ReactNode }) => (
   <ReactErrorBoundary
     fallbackRender={({ error, resetErrorBoundary }) => (
-      <div style={{ padding: "1rem", border: "1px solid crimson", borderRadius: 6 }}>
+      <div
+        style={{
+          padding: "1rem",
+          border: "1px solid crimson",
+          borderRadius: 6,
+        }}
+      >
         <p style={{ color: "crimson" }}>
           {error instanceof Error ? error.message : String(error)}
         </p>

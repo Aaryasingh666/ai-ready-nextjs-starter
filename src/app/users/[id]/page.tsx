@@ -3,7 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUser } from "@/data/users";
 
-export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> => {
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
   const { id } = await params;
   const user = await getUser(id);
 
@@ -15,9 +19,13 @@ export const generateMetadata = async ({ params }: { params: Promise<{ id: strin
     title: `${user.name} — User Details`,
     description: `View details for ${user.name} (${user.email})`,
   };
-}
+};
 
-const UserDetailPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+const UserDetailPage = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
   const { id } = await params;
   const user = await getUser(id);
 
@@ -48,6 +56,6 @@ const UserDetailPage = async ({ params }: { params: Promise<{ id: string }> }) =
       </p>
     </section>
   );
-}
+};
 
-export default UserDetailPage
+export default UserDetailPage;

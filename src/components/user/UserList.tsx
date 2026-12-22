@@ -4,23 +4,43 @@ import EmptyState from "@/components/common/EmptyState";
 import DeleteButton from "@/components/common/DeleteButton";
 import { deleteUserAction } from "@/actions/users";
 
+const listStyle = {
+  listStyle: "none",
+  display: "grid",
+  gap: 12,
+};
+const itemStyle = {
+  padding: 12,
+  border: "1px solid #333",
+  borderRadius: 8,
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  gap: 12,
+};
+const metaStyle = {
+  fontSize: 14,
+  opacity: 0.7,
+};
+
+const linkStyle = { color: "inherit", textDecoration: "none" }
+
 const UserList = ({ items }: { items: User[] }) => {
   if (items.length === 0) {
     return <EmptyState icon="📭" title="No users found" />;
   }
 
   return (
-    <ul style={styleUl}>
+    <ul style={listStyle}>
       {items.map((item) => (
-        <li key={item.id} style={styleLi} >
+        <li key={item.id} style={itemStyle}>
           <div>
             <Link
-              href={`/users/${item.id}`}
-              style={{ color: "inherit", textDecoration: "none" }}
-            >
-              <strong>{item.name}</strong>
+            href={`/users/${item.id}/opengraph-image`}
+            style={linkStyle}>
+            <strong>{item.name}</strong>
             </Link>
-            <div style={{ fontSize: 14, opacity: 0.7 }}>{item.email}</div>
+            <div style={metaStyle}>{item.email}</div>
           </div>
           <DeleteButton
             onDelete={deleteUserAction.bind(null, item.id)}
@@ -31,10 +51,6 @@ const UserList = ({ items }: { items: User[] }) => {
       ))}
     </ul>
   );
-}
+};
 
-const styleUl = { listStyle: "none", display: "grid", gap: 12 }
-
-const styleLi = { padding: 12, border: "1px solid #333", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }
-
-export default UserList
+export default UserList;

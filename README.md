@@ -19,6 +19,31 @@
 
 ---
 
+## Preview
+
+### Demo GIF — full CRUD flow
+
+![Demo GIF](./docs/assets/demo.gif)
+
+### AI-agent instructions
+
+![AGENTS.md](./docs/assets/screenshots/ai-ready.png)
+
+### Plop scaffolding — 9 files, one command
+
+![Scaffolding](./docs/assets/screenshots/scaffolding.png)
+
+### Home — CRUD demo
+
+![Home CRUD demo](./docs/assets/screenshots/home-crud.png)
+
+### User detail — dynamic route + generateMetadata
+
+![User detail](./docs/assets/screenshots/user-detail.png)
+
+
+---
+
 ## A Next Starter That Leaves the Choices to You
 
 Starter kits vary in their approach. Some provide a minimal foundation, while others bundle styling frameworks, state management libraries, backend integrations, or predefined architectural conventions.
@@ -34,7 +59,7 @@ This kit keeps those technology choices open while providing the essential devel
 | **AI agents** | Not considered | **`AGENTS.md` + `CLAUDE.md` + `docs/`** included |
 | **Scaffolding** | Manual file creation | **5 Plop generators** |
 
-**Positioning:** *An Unopinionated, AI-Ready Next Starter Foundation.*
+Positioning: *An Unopinionated, AI-Ready Next Starter Foundation.*
 ---
 
 ## Who is this for?
@@ -116,14 +141,6 @@ npm run build          # production build
 - ✅ **Typecheck + ESLint + Prettier + EditorConfig**
 - ✅ **CI on Ubuntu / Windows / macOS** (Node 22.13)
 - ✅ Zero styling framework, zero state lib, zero DB, zero auth
-
----
-
-
-## Preview
-
-Screenshots and a demo GIF will be added shortly after the initial release. 
-For now, clone and run locally — see **Quick Start** above.
 
 ---
 

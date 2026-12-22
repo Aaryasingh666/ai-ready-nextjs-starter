@@ -11,6 +11,6 @@ const ContactPage = () => {
       <h1>Contact</h1>
     </section>
   );
-}
+};
 
-export default ContactPage
+export default ContactPage;

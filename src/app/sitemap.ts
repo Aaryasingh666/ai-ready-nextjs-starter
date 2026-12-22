@@ -12,6 +12,6 @@ const sitemap = (): MetadataRoute.Sitemap => {
     { url: `${base}/policy`, lastModified: now, priority: 0.5 },
     { url: `${base}/users`, lastModified: now, priority: 0.9 },
   ];
-}
+};
 
-export default sitemap
+export default sitemap;

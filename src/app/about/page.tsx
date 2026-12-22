@@ -11,6 +11,6 @@ const AboutPage = () => {
       <h1>About</h1>
     </section>
   );
-}
+};
 
-export default AboutPage
+export default AboutPage;

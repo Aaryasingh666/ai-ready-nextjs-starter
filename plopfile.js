@@ -1,4 +1,4 @@
-export default function (plop) {
+const plopConfig = (plop) => {
   plop.setWelcomeMessage("What would you like to generate?");
 
   // ─── Page generator ─────────────────────────────────
@@ -232,4 +232,6 @@ export default function (plop) {
       },
     ],
   });
-}
+};
+
+export default plopConfig;

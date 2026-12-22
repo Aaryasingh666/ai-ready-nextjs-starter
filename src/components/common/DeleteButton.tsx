@@ -4,9 +4,15 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
-const DeleteButton = ({ onDelete, confirmMessage = "Delete this item?", successMessage = "Deleted" }:
-  { onDelete: () => Promise<void>; confirmMessage?: string; successMessage?: string }) => {
-  
+const DeleteButton = ({
+  onDelete,
+  confirmMessage = "Delete this item?",
+  successMessage = "Deleted",
+}: {
+  onDelete: () => Promise<void>;
+  confirmMessage?: string;
+  successMessage?: string;
+}) => {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -32,6 +38,6 @@ const DeleteButton = ({ onDelete, confirmMessage = "Delete this item?", successM
       {isPending ? "Deleting…" : "Delete"}
     </button>
   );
-}
+};
 
-export default DeleteButton
+export default DeleteButton;

@@ -11,6 +11,6 @@ const robots = (): MetadataRoute.Robots => {
     },
     sitemap: `${base}/sitemap.xml`,
   };
-}
+};
 
-export default robots
+export default robots;
