@@ -23,7 +23,7 @@ const metaStyle = {
   opacity: 0.7,
 };
 
-const linkStyle = { color: "inherit", textDecoration: "none" }
+const linkStyle = { color: "inherit", textDecoration: "none" };
 
 const UserList = ({ items }: { items: User[] }) => {
   if (items.length === 0) {
@@ -35,10 +35,8 @@ const UserList = ({ items }: { items: User[] }) => {
       {items.map((item) => (
         <li key={item.id} style={itemStyle}>
           <div>
-            <Link
-            href={`/users/${item.id}/opengraph-image`}
-            style={linkStyle}>
-            <strong>{item.name}</strong>
+            <Link href={`/users/${item.id}/opengraph-image`} style={linkStyle}>
+              <strong>{item.name}</strong>
             </Link>
             <div style={metaStyle}>{item.email}</div>
           </div>

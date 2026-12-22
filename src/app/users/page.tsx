@@ -8,7 +8,11 @@ import UserEditForm from "@/components/user/UserEditForm";
 
 type Tab = "list" | "create" | "edit";
 
-const UsersPage = async ({ searchParams }: { searchParams: Promise<{ tab?: Tab }> }) => {
+const UsersPage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: Tab }>;
+}) => {
   const { tab = "list" } = await searchParams;
   const items = await getUsers();
 
@@ -27,6 +31,6 @@ const UsersPage = async ({ searchParams }: { searchParams: Promise<{ tab?: Tab }
       {tab === "edit" && <UserEditForm items={items} />}
     </section>
   );
-}
+};
 
-export default UsersPage
+export default UsersPage;

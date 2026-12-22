@@ -350,14 +350,13 @@ This kit ships with **`AGENTS.md`** — a single source of truth read by 30+ cod
 
 | Technology | Official docs |
 |---|---|
-| Tailwind CSS v4 | https://tailwindcss.com/docs/installation/using-vite |
-| Tailwind CSS v3 | https://v3.tailwindcss.com/docs/guides/vite |
-| Bootstrap 5 | https://getbootstrap.com/docs/5.3/getting-started/vite/ |
+| Tailwind CSS v4 | https://tailwindcss.com/docs/installation/framework-guides/nextjs |
+| Tailwind CSS v3 | https://v3.tailwindcss.com/docs/guides/nextjs |
+| Bootstrap 5 | https://getbootstrap.com/docs/5.3/getting-started/download/ |
+|  CSS integration | https://nextjs.org/docs/app/getting-started/css |
 | shadcn/ui | https://ui.shadcn.com/docs/installation/next |
-| CSS Modules | https://nextjs.org/docs/app/getting-started/css |
 | styled-components | https://styled-components.com/docs |
 | vanilla-extract | https://vanilla-extract.style/documentation/integrations/next/ |
-| Plain CSS | https://nextjs.org/docs/app/getting-started/css |
 
 **Note:** A minimal CSS reset (`src/app/globals.css`) is included. No CSS framework, no design system.
 
@@ -482,6 +481,28 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 | `npm run format:check` | Prettier check (CI) |
 | `npm run typecheck` | `tsc --noEmit` |
 
+
+## Continuous Integration
+
+GitHub Actions runs on every push and pull request across:
+
+| Platform | Node.js |
+|---|---|
+| Ubuntu | 22.13.0, 24.x |
+| Windows | 22.13.0, 24.x |
+| macOS | 22.13.0, 24.x |
+
+Each matrix job runs:
+
+- `npm ci` — clean dependency installation
+- `npm run typecheck` — TypeScript validation
+- `npm run lint` — ESLint checks
+- `npm run format:check` — Prettier validation
+- `npm run build` — production build
+
+All five checks have been verified locally on Windows.
+
+
 **EditorConfig** (`.editorconfig`) — consistent indentation, line endings, charset across VSCode / WebStorm / Vim. Complements Prettier.
 
 **Node engines:** `^22.13.0 || ^24.0.0`. Enforced via `package.json#engines` + `.nvmrc`.
@@ -489,6 +510,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 **CI:** GitHub Actions on Ubuntu / Windows / macOS. Runs `npm ci` + typecheck + lint + format:check + build.
 
 ---
+
 
 ## Architecture: Layer-oriented vs Feature-based
 

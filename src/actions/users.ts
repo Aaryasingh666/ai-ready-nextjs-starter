@@ -2,14 +2,27 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createUser as dalCreateUser, updateUser as dalUpdateUser, deleteUser as dalDeleteUser } from "@/data/users";
+import {
+  createUser as dalCreateUser,
+  updateUser as dalUpdateUser,
+  deleteUser as dalDeleteUser,
+} from "@/data/users";
 import type { CreateUserInput, UpdateUserInput } from "@/types/user";
 
-export type ActionState = { error?: { id?: string; name?: string; email?: string; phone?: string; general?: string; } | null };
+export type ActionState = {
+  error?: {
+    id?: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    general?: string;
+  } | null;
+};
 
-
-export const createUserAction = async ( _prev: ActionState, formData: FormData ): Promise<ActionState> => {
-
+export const createUserAction = async (
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> => {
   const data: CreateUserInput = {
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
@@ -31,17 +44,24 @@ export const createUserAction = async ( _prev: ActionState, formData: FormData )
   try {
     await dalCreateUser(data);
   } catch (e) {
-    return { error:{general: e instanceof Error ? e.message : "Create failed"} };
+    return {
+      error: { general: e instanceof Error ? e.message : "Create failed" },
+    };
   }
 
   revalidatePath("/users");
-  
-  redirect(`/users?tab=list&toast=${encodeURIComponent("User created (demo — not persisted)")}`);
-}
 
-export const updateUserAction = async (_prev: ActionState, formData: FormData): Promise<ActionState> => {
+  redirect(
+    `/users?tab=list&toast=${encodeURIComponent("User created (demo — not persisted)")}`,
+  );
+};
+
+export const updateUserAction = async (
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> => {
   const id = String(formData.get("id") ?? "");
-  if (!id) return { error: {id : "ID required"} };
+  if (!id) return { error: { id: "ID required" } };
 
   const data: UpdateUserInput = {};
   if (formData.get("name")) data.name = String(formData.get("name"));
@@ -51,14 +71,18 @@ export const updateUserAction = async (_prev: ActionState, formData: FormData): 
   try {
     await dalUpdateUser(id, data);
   } catch (e) {
-    return { error: {general: e instanceof Error ? e.message : "Update failed"} };
+    return {
+      error: { general: e instanceof Error ? e.message : "Update failed" },
+    };
   }
 
   revalidatePath("/users");
-  redirect(`/users?tab=list&toast=${encodeURIComponent("User updated (demo — not persisted)")}`);
-}
+  redirect(
+    `/users?tab=list&toast=${encodeURIComponent("User updated (demo — not persisted)")}`,
+  );
+};
 
 export const deleteUserAction = async (id: number | string) => {
   await dalDeleteUser(id);
   revalidatePath("/users");
-}
+};
